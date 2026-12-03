@@ -1,0 +1,11 @@
+{
+    "MinPasswordLength": 10,
+    "RequireDigitcase": true,
+    "RequireUppercase": false,
+    "RequireLowercase": true,
+    "RequireSpaicelcase": true,
+    "RequireForbiddenPasswords":true,
+    "DictionaryForbiddenPasswords":["Password1234@","Hello12345!","Welcome5555$"],
+    "MaxLoginAttempts": 3,
+    "PasswordHistory": 3
+}

@@ -1,0 +1,134 @@
+import json
+import secrets
+import hmac
+import hashlib
+import os
+from dotenv import load_dotenv
+import smtplib
+from email.message import EmailMessage
+
+load_dotenv()
+
+with open("config.json" , "r") as file:
+    config = json.load(file)
+
+
+def CheckPasswordLength(password_n):
+    MinPasswordLength = config["MinPasswordLength"]
+    if len(password_n) < MinPasswordLength:
+        return False
+    else:
+        return True
+
+def CheckRequireDigit(password_n):
+    RequireDigitcase = config["RequireDigitcase"]
+    if RequireDigitcase == True:
+        for char in password_n:
+            if char.isdigit():
+                return True
+        return False 
+    else:
+        return True
+
+def CheckRequireUpper(password_n):
+    RequireUppercase = config["RequireUppercase"]
+    if RequireUppercase == True:
+        for char in password_n:
+            if char.isupper():
+                return True
+        return False
+    else:
+        return True
+
+def CheckRequireLower(password_n):
+    RequireLowercase = config["RequireLowercase"]
+    if RequireLowercase == True:
+        for char in password_n:
+            if char.islower():
+               return True 
+        return False
+    return True
+
+def CheckRequireSpaciel(password_n):
+
+    RequireSpaicelcase = config["RequireSpaicelcase"]
+    if RequireSpaicelcase == True:
+        special_chars = "!@#$%^&*"
+        for char in password_n:
+            if char in special_chars:
+                return True
+        return False
+    return True
+    
+def CheckForbiddenPasswords(password_n):
+    RequireForbiddenPasswords = config["RequireForbiddenPasswords"]
+    if RequireForbiddenPasswords == True:
+        DictionaryForbiddenPasswords = config["DictionaryForbiddenPasswords"]
+        if password_n in DictionaryForbiddenPasswords:
+            return False
+        else:
+            return True
+    else:
+        return True    
+
+def CheckPasswordRules(password_n):
+
+    if CheckPasswordLength(password_n) == False:
+        return "Password too short"
+
+    if CheckRequireDigit(password_n) == False:
+        return "Password has no digit"
+
+    if CheckRequireUpper(password_n) == False:
+        return "Password has no uppercase letter"
+
+    if CheckRequireLower(password_n) == False:
+        return "Password has no lowercase letter"
+
+    if CheckRequireSpaciel(password_n) == False:
+        return "Password has no special character"
+
+    if CheckForbiddenPasswords(password_n) == False:
+        return "Password is not allowed"
+
+    return True
+
+
+
+
+
+def CreateSalt():
+    return(secrets.token_hex(16))
+
+def CreatePasswordHash(password_n , salt):
+
+    secret_key = os.getenv("HMAC_SECRET")
+    secret_key = secret_key.encode("utf-8")
+
+    secret_pass = (password_n + salt)
+    secret_pass = secret_pass.encode("utf-8")
+    
+    hash_pass = hmac.new(secret_key, secret_pass, hashlib.sha256)
+    hash_pass = hash_pass.hexdigest()
+    return hash_pass
+
+def CreateResetCode():
+    random_code = secrets.token_bytes(32)
+    hash_pass = hashlib.sha1(random_code)
+    hash_pass = hash_pass.hexdigest()
+
+    return hash_pass
+
+def sendResetCode(email , resetCode):
+    host_email = os.getenv("EMAIL_HOST")
+    host_email_password = os.getenv("EMAIL_PASSWORD_HOST")
+
+    msg = EmailMessage()
+    msg["From"] = host_email
+    msg["To"] = email
+    msg["Subject"] = "Password Reset Code"
+    msg.set_content(f"Your password reset code is: {resetCode}")
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        server.login(host_email, host_email_password)
+        server.send_message(msg)
