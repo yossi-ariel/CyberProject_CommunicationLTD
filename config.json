@@ -1,7 +1,7 @@
 {
     "MinPasswordLength": 10,
     "RequireDigitcase": true,
-    "RequireUppercase": false,
+    "RequireUppercase": true,
     "RequireLowercase": true,
     "RequireSpaicelcase": true,
     "RequireForbiddenPasswords":true,
