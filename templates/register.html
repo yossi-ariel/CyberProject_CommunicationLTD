@@ -1,0 +1,36 @@
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+
+<div class="login-container">
+            <h1>Create an account</h1>
+                <p class="subtitle">Welcome to Communication LTD.</p>
+                    {% if error %}
+                    <div class="error-message">
+                      {{ error }}
+             </div>
+             {% endif %}
+
+
+
+
+    <form method="POST">
+                <label>User Name:</label>
+                    <input type="text" name="username">
+
+                    <label>Email:</label>
+                    <input type="email" name="email">
+
+                    <label>Password:</label>
+                    <input type="password" name="password">
+                <button type="submit">Register</button>
+            </form>
+                <hr>
+
+                    <p class="register-text">
+                        Already have an account?
+                        <a href="/login">Sign in</a>
+                    </p>
+            </form>
+
+</div>       

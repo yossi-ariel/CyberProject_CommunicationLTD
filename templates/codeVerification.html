@@ -1,0 +1,28 @@
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+
+<div class="login-container">
+            <h1>Code verification</h1>
+            <p class="subtitle">Enter the verification code sent to your email.</p>
+
+            {% if error %}
+        <div class="error-message">
+              {{ error }}
+                 </div>
+            {% endif %}
+
+        <form method="POST">
+                <label>Email:</label>
+                          <input type="email" name="email">
+
+                <label>code verification: </label>
+                    <input type="password" name="codeVerification" required>
+
+                <button type="submit">Submit</button>
+        </form>    
+            <hr>
+                <form action="/cancelReset" method="POST">
+                <button type="submit" class="link-button">Back to login</button>
+        </form>             
+</div>

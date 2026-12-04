@@ -47,7 +47,7 @@ def SaveUser(username , email , password):
     except mysql.connector.IntegrityError:
         connection.rollback()
 
-        return "Registration failed.<br> choose a different username or email."
+        return "Registration failed. choose a different username or email."
 
     finally:
         cursor.close()

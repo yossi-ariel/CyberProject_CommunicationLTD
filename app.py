@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, redirect, session
+from flask import Flask, request, redirect, session ,  render_template
 from security import CheckPasswordRules, CreateResetCode, sendResetCode
 from database import SaveUser, addCustomer, changePassword, checkEmail, checkResetCode, isUserExsist, saveResetCode
 
@@ -27,35 +27,11 @@ def login():
             session["username"] = username
             return redirect("/systemScreen")
         if result_login == False:
-            return"Login failed"
+            return render_template("login.html" , error = "Invalid username or password")
         if result_login == "blocked":
-            return "User blocked"
+            return render_template("login.html" , error = "Your account is blocked")
         
-
-    return """
-            <form method="POST">
-                <h1>Welcome to Comunication LTD!</h1>
-                    <table>
-                        <tr>
-                            <td>User Name:</td>
-                            <td><input type="text" name="username"></td>
-                        </tr>
-        
-                        <tr>
-                            <td>Password:</td>
-                            <td><input type="password" name="password"></td>
-                        </tr>
-                    </table>
-                    <button type="submit">Login</button>
-        </form>
-                <form action="/forgotPassword" method="GET">
-                <button type="submit">Forgot Password</button>
-    </form>
-                <form action="/register" method="GET">
-                <button type="submit">Register</button>
-    </form>
-           
-""" 
+    return render_template("login.html")
 
 @app.route("/register" , methods = ["GET","POST"])
 def register():
@@ -67,7 +43,7 @@ def register():
 
         check_password_rules = CheckPasswordRules(password)
         if check_password_rules != True:
-            return check_password_rules
+            return render_template("register.html" , error = check_password_rules)
 
 
         result = SaveUser(username , email , password)
@@ -75,34 +51,9 @@ def register():
         if result == "Registration was completed successfully.":
             return redirect("/login")
         else:
-            return result
+            return render_template("register.html" , error = result)
                   
-
-    return """
-        <form method="POST">
-            <table>
-                <tr>
-                    <td>User Name:</td>
-                    <td><input type="text" name="username"></td>
-                </tr>
-
-                <tr>
-                    <td>Email:</td>
-                    <td><input type="email" name="email"></td>
-                </tr>
-
-                <tr>
-                    <td>Password:</td>
-                    <td><input type="password" name="password"></td>
-                </tr>
-            </table>
-            <button type="submit">register</button>
-        </form>
-            <form action="/login" method="GET">
-            <button type="submit">Back to login</button>
-        </form>
-
-    """
+    return render_template("register.html")
 
 @app.route("/ChangePassword" , methods = ["GET","POST"])
 def ChangePassword():
@@ -115,31 +66,18 @@ def ChangePassword():
 
 
     if reset_email is not None and request.method == "GET":
-        return """
-            <form method="POST">
-                <table>
-                    <tr>
-                        <td>New Password:</td>
-                        <td><input type="password" name="new password"></td>
-                    </tr>
-                </table>
-                <button type="submit">Change Password</button>
-            </form>
-                <form action="/cancelReset" method="POST">
-                <button type="submit">Back to Login</button>
-            </form>
-    """
+        return render_template("resetPassword.html")
 
 
     if request.method == "POST":
         if reset_email is not None:
             if reset_code is None or not checkResetCode(reset_email, reset_code):
-                return "Invalid reset code"
+                return render_template("resetPassword.html" , error = "Invalid reset code")
 
             newPassword = request.form["new password"]
             check_password_rules = CheckPasswordRules(newPassword)
             if check_password_rules != True:
-                return check_password_rules
+                return render_template("resetPassword.html" , error = check_password_rules)
 
 
             result = changePassword(None , newPassword , reset_email , reset_code)
@@ -149,55 +87,32 @@ def ChangePassword():
                 session.pop("reset_code", None)
                 return redirect("/login")
 
-            return result
+            return render_template("resetPassword.html", error = result)
 
         else:
             username = session.get("username")
             password = request.form["password"]
             newPassword = request.form["new password"]
 
-            result = isUserExsist(username , password)
-            if result == True:
+            result_exsist = isUserExsist(username , password)
+            if result_exsist == True:
                 check_password_rules = CheckPasswordRules(newPassword)
 
                 if check_password_rules != True:
-                    return check_password_rules
-
-                result = changePassword(username , newPassword)
-
-                if result == "Password updated":
+                    return render_template("changePassword.html" , error = check_password_rules)
+                
+                result_change = changePassword(username , newPassword)
+                if result_change == "Password updated":
                     session.clear()
                     return redirect("/login")
 
-                return result
+                return render_template("changePassword.html" , error = result_change)
             
             else:
-                return "Incorrect password"
+                return render_template("changePassword.html", error = "Incorrect password")
 
-
-    return """
-            <form method="POST">
-                <table>
-                   
-                    <tr>
-                        <td>Old password:</td>
-                        <td><input type="password" name="password"></td>
-                    </tr>
-
-                    <tr>
-                        <td>New password:</td>
-                        <td><input type="password" name="new password"></td>
-                    </tr>
-
-
-                </table>
-                <button type="submit">Change Password</button>
-            </form>
-                <form action="/systemScreen" method="GET">
-                <button type="submit">Cancel</button>
-            </form>
     
-        """
+    return render_template("changePassword.html")
 
 @app.route("/systemScreen" , methods = ["GET","POST"])
 def systemScreen():
@@ -214,45 +129,14 @@ def systemScreen():
         result = addCustomer(firstname,lastname,customerId,customerPhone)
 
         if result == 'Customer added successfully.':
-            return result + '<br>' + "Customer name: " + firstname + ' ' + lastname
+            result_print = result + '\n' + "Customer name: " + firstname + ' ' + lastname
+            return render_template("systemScreen.html" , success = result_print )
+            
         else:
-            return result
+            return render_template("systemScreen.html" , error = result)
 
-
-    return """
-            <form method="POST">
-                            <table>
-                                <tr>
-                                    <td>First name:</td>
-                                    <td><input type="text" name="firstname"></td>
-                                </tr>
-                
-                                <tr>
-                                    <td>Last name:</td>
-                                    <td><input type="text" name="lastname"></td>
-                                </tr>
-            
-                                <tr>
-                                    <td>Id:</td>
-                                    <td><input type="text" name="id"></td>
-                                </tr>
-
-                                 <tr>
-                                     <td>Phone:</td>
-                                     <td><input type="text" name="phone"></td>
-                                </tr>
-            
-            
-                            </table>
-                <button type="submit">Add Customer</button>
-            </form>     
-                <form action="/ChangePassword" method="GET">
-                <button type="submit">Change Password</button>
-            </form>
-                <form action="/logout" method="POST">
-                <button type="submit">Logout</button>
-            </form>
-     """
+        
+    return render_template("systemScreen.html") 
 
 @app.route("/forgotPassword" , methods = ["GET","POST"])
 def forgotPassword():
@@ -269,27 +153,7 @@ def forgotPassword():
         
         return redirect("/codeVerification")    
 
-
-
-
-    return """
-            <form method="POST">
-                 <table>
-                        <tr>
-                            <td>Email: </td>
-                            <td><input type="email" name="email"></td>
-                        </tr>  
-                 </table>
-                 <button type="submit">Send reset code</button>
-            </form>         
-                <form action="/cancelReset" method="POST">
-                <button type="submit">Back to Login</button>
-            </form>
-
-
-
-
-"""
+    return render_template("forgotPassword.html")
 
 @app.route("/codeVerification" , methods = ["GET","POST"])
 def codeVerification():
@@ -303,32 +167,9 @@ def codeVerification():
             session["reset_code"] = code_verification
             return redirect("/ChangePassword")
         else:
-            return "Verification failed"
+            return render_template("codeVerification.html" , error = "Invalid email or verification code")
 
-
-
-
-
-
-    return """
-        <form method="POST">
-            <table>
-                <tr>
-                    <td>Email: </td>
-                    <td><input type="email" name="email" required></td>
-                </tr> 
-
-                <tr>
-                    <td>code verification: </td>
-                    <td><input type="password" name="codeVerification" required></td>
-                </tr>  
-            </table>
-            <button type="submit">Reset Password</button>
-        </form>    
-            <form action="/cancelReset" method="POST">
-            <button type="submit">Back to Login</button>
-        </form>             
-    """
+    return render_template("codeVerification.html")
 
 @app.route("/logout" , methods = ["POST"])
 def logout():

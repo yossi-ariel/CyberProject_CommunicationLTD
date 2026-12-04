@@ -1,0 +1,56 @@
+ <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+
+<div class="login-container">
+            <h1>Communication LTD</h1>
+             <p class="subtitle">Add a new customer</p>
+
+            {% if success %}
+            <div class="success-message">
+              {{ success }}
+                 </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error-message">
+              {{ error }}
+                 </div>
+            {% endif %}
+ 
+ 
+ <form method="POST">
+                            
+                    <label>First name:</label>
+                    <input type="text" name="firstname">
+                                
+                
+                                
+                    <label>Last name:</label>
+                    <input type="text" name="lastname">
+                                
+            
+                                
+                    <label>Id:</label>
+                    <input type="text" name="id">
+                                
+
+                                 
+                    <label>Phone:</label>
+                    <input type="text" name="phone">
+                               
+                 
+              
+                    <button type="submit">Add Customer</button>
+            </form>     
+
+        <hr>
+             <form action="/ChangePassword" method="GET">
+                <button type="submit" class="link-button">Change password</button>
+            </form>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="link-button logout-link">Logout</button>
+            </form>
+
+</div>

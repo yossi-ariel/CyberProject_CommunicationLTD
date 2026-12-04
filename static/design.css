@@ -1,0 +1,156 @@
+body {
+    background-color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.login-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 420px;
+    max-width: 90%;
+    box-sizing: border-box;
+}
+
+.login-container input {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
+}
+
+.login-container button {
+    background-color: #345578;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-family: inherit;
+}
+
+.login-container .secondary-button {
+    background-color: white;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+.login-container table {
+    width: 100%;
+}
+
+.login-container h1 {
+    text-align: center;
+    font-size: 30px;
+    color: #1d1d1f;
+    margin-bottom: 30px;
+}
+
+.login-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+    margin-top: 10px;
+}
+
+.login-container .subtitle {
+    text-align: center;
+    color: #86868b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.login-container button:hover {
+   background-color: #294561;
+}
+
+.login-container .secondary-button:hover {
+    background-color: #eff6ff;
+}
+
+.login-container input:focus {
+    border-color: #2563eb;
+    outline: 2px solid #bfdbfe;
+}
+.login-container a {
+    color: #345578;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-container .forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-container hr {
+    border: none;
+    border-top: 1px solid #e5e5ea;
+    margin: 25px 0;
+}
+
+.login-container .register-text {
+    text-align: center;
+    font-size: 14px;
+    color: #86868b;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+.login-container .error-message {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-container .link-button {
+    background: none;
+    color: #345578;
+    font-size: 14px;
+    padding: 0;
+}
+
+.login-container .link-button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+.login-container .logout-link {
+    color: #b91c1c;
+}
+
+.login-container .success-message {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
