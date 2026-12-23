@@ -5,9 +5,11 @@ import os
 from dotenv import load_dotenv
 from security import CreateSalt , CreatePasswordHash
 
-load_dotenv()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-with open("config.json" , "r") as file:
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+with open(os.path.join(BASE_DIR, "config.json"), "r") as file:
     config = json.load(file)
 
 def SaveUser(username , email , password):

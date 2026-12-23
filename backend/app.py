@@ -5,7 +5,9 @@ from database import SaveUser, addCustomer, changePassword, checkEmail, checkRes
 
 
 
-app = Flask(__name__)
+app = Flask(__name__,
+            template_folder="../frontend/templates",
+            static_folder="../frontend/static")
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 
