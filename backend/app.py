@@ -1,6 +1,6 @@
 import os
 from flask import Flask, request, redirect, session ,  render_template
-from security import CheckPasswordRules, CreateResetCode, sendResetCode
+from security import CheckPasswordRules, CreateResetCode, sendResetCode, checkCustomerDetails
 from database import SaveUser, addCustomer, changePassword, checkEmail, checkResetCode, isUserExsist, saveResetCode
 
 
@@ -128,14 +128,20 @@ def systemScreen():
         customerId = request.form["id"]
         customerPhone = request.form["phone"]
 
-        result = addCustomer(firstname,lastname,customerId,customerPhone)
+        result_check_customer_details = checkCustomerDetails(firstname,lastname,customerId,customerPhone)
+        if result_check_customer_details == True:
 
-        if result == 'Customer added successfully.':
-            result_print = result + '\n' + "Customer name: " + firstname + ' ' + lastname
-            return render_template("systemScreen.html" , success = result_print )
-            
+            result = addCustomer(firstname,lastname,customerId,customerPhone)
+
+            if result == 'Customer added successfully.':
+                result_print = result + '\n' + "Customer name: " + firstname + ' ' + lastname
+                return render_template("systemScreen.html" , success = result_print )
+                
+            else:
+                return render_template("systemScreen.html" , error = result)
+
         else:
-            return render_template("systemScreen.html" , error = result)
+            return render_template("systemScreen.html", error = result_check_customer_details)
 
         
     return render_template("systemScreen.html") 

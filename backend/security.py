@@ -135,3 +135,19 @@ def sendResetCode(email , resetCode):
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(host_email, host_email_password)
         server.send_message(msg)
+
+def checkCustomerDetails(first_name , last_name , customerId , customerPhone):
+
+    if len(first_name.strip()) == 0 or len(last_name.strip()) == 0:
+        return 'Customer name cannot be empty'
+
+    if len(first_name) > 50 or len(last_name) > 50:
+        return 'Customer name too long'
+
+    if len(customerId) != 9 or customerId.isdigit() == False:
+        return 'The ID number must contain 9 digits'
+
+    if len(customerPhone) != 10 or customerPhone.isdigit() == False:
+        return 'The phone number must contain 10 digits'
+
+    return True
