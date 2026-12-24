@@ -209,7 +209,7 @@ def changePassword(username , password , email = None , resetCode = None):
     connection.close()
     return "Password updated"
                       
-def addCustomer(firstname , lastname , customerId , customerPhone):
+def addCustomer(firstname , lastname , customerId , customerPhone , customerPlan):
     connection = mysql.connector.connect(
             host = os.getenv("DB_HOST"),
             user = os.getenv("DB_USER"),
@@ -223,10 +223,10 @@ def addCustomer(firstname , lastname , customerId , customerPhone):
     cursor = connection.cursor()  
 
 
-    value = (firstname , lastname , customerId , customerPhone)
+    value = (firstname , lastname , customerId , customerPhone , customerPlan)
     saveCustomer = """
-                    INSERT INTO customer (first_name , last_name , customer_id , customer_phone)
-                            VALUES (%s , %s , %s , %s )
+                    INSERT INTO customer (first_name , last_name , customer_id , customer_phone , customer_plan)
+                            VALUES (%s , %s , %s , %s , %s)
                 """ 
                     
     try:
@@ -244,6 +244,35 @@ def addCustomer(firstname , lastname , customerId , customerPhone):
     finally:
         cursor.close()
         connection.close()
+
+def getCustomer():
+    connection = mysql.connector.connect(
+        host = os.getenv("DB_HOST"),
+        user = os.getenv("DB_USER"),
+        password = os.getenv("DB_PASSWORD"),
+        database = os.getenv("DB_DATABASE")
+    )
+
+    if connection.is_connected() == True:
+        print("Connected to MySQL successfully")
+
+    cursor = connection.cursor()
+
+    get_customer = """
+                    SELECT first_name, last_name, customer_id, customer_phone, customer_plan
+                    FROM customer
+                    ORDER BY id DESC
+                    """
+
+    cursor.execute(get_customer)
+    result = cursor.fetchall()
+
+    cursor.close()
+    connection.close()
+
+    return result
+
+
 
 def checkEmail(email):
     connection = mysql.connector.connect(

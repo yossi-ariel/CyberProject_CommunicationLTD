@@ -30,6 +30,7 @@ CREATE TABLE `customer` (
   `last_name` varchar(50) DEFAULT NULL,
   `customer_id` varchar(9) DEFAULT NULL,
   `customer_phone` varchar(10) DEFAULT NULL,
+  `customer_plan` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `customer_id` (`customer_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

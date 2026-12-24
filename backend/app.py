@@ -1,7 +1,7 @@
 import os
 from flask import Flask, request, redirect, session ,  render_template
 from security import CheckPasswordRules, CreateResetCode, sendResetCode, checkCustomerDetails
-from database import SaveUser, addCustomer, changePassword, checkEmail, checkResetCode, isUserExsist, saveResetCode
+from database import SaveUser, addCustomer, changePassword, checkEmail, checkResetCode, isUserExsist, saveResetCode,getCustomer
 
 
 
@@ -122,29 +122,32 @@ def systemScreen():
     if session.get("username") is None:
         return redirect("/login")
 
+    
     if request.method == "POST":
         firstname = request.form["firstname"]
         lastname = request.form["lastname"]
         customerId = request.form["id"]
         customerPhone = request.form["phone"]
+        customerPlan = request.form.get("plan")
 
-        result_check_customer_details = checkCustomerDetails(firstname,lastname,customerId,customerPhone)
+
+        result_check_customer_details = checkCustomerDetails(firstname,lastname,customerId,customerPhone,customerPlan)
         if result_check_customer_details == True:
 
-            result = addCustomer(firstname,lastname,customerId,customerPhone)
+            result = addCustomer(firstname,lastname,customerId,customerPhone,customerPlan)
 
             if result == 'Customer added successfully.':
                 result_print = result + '\n' + "Customer name: " + firstname + ' ' + lastname
-                return render_template("systemScreen.html" , success = result_print )
+                return render_template("systemScreen.html" , success = result_print , customers = getCustomer() )
                 
             else:
-                return render_template("systemScreen.html" , error = result)
+                return render_template("systemScreen.html" , error = result , customers = getCustomer())
 
         else:
-            return render_template("systemScreen.html", error = result_check_customer_details)
+            return render_template("systemScreen.html", error = result_check_customer_details , customers = getCustomer())
 
-        
-    return render_template("systemScreen.html") 
+       
+    return render_template("systemScreen.html", customers = getCustomer()) 
 
 @app.route("/forgotPassword" , methods = ["GET","POST"])
 def forgotPassword():

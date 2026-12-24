@@ -15,7 +15,7 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 with open(os.path.join(BASE_DIR, "config.json"), "r") as file:
     config = json.load(file)
 
-
+#---------------passwordCheck-----------------------
 def CheckPasswordLength(password_n):
     MinPasswordLength = config["MinPasswordLength"]
     if len(password_n) < MinPasswordLength:
@@ -98,8 +98,7 @@ def CheckPasswordRules(password_n):
 
 
 
-
-
+#-------------createPasswordHash-----------------------
 def CreateSalt():
     return(secrets.token_hex(16))
 
@@ -122,6 +121,9 @@ def CreateResetCode():
 
     return hash_pass
 
+
+
+#------------------resetCodeMail----------------------------
 def sendResetCode(email , resetCode):
     host_email = os.getenv("EMAIL_HOST")
     host_email_password = os.getenv("EMAIL_PASSWORD_HOST")
@@ -136,7 +138,7 @@ def sendResetCode(email , resetCode):
         server.login(host_email, host_email_password)
         server.send_message(msg)
 
-def checkCustomerDetails(first_name , last_name , customerId , customerPhone):
+def checkCustomerDetails(first_name , last_name , customerId , customerPhone , customerPlan):
 
     if len(first_name.strip()) == 0 or len(last_name.strip()) == 0:
         return 'Customer name cannot be empty'
@@ -149,5 +151,8 @@ def checkCustomerDetails(first_name , last_name , customerId , customerPhone):
 
     if len(customerPhone) != 10 or customerPhone.isdigit() == False:
         return 'The phone number must contain 10 digits'
+
+    if customerPlan not in ["Basic", "Standard", "Pro"]:
+        return "Invalid internet plan"
 
     return True

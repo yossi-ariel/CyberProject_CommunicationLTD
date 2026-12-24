@@ -154,3 +154,186 @@ body {
     margin-bottom: 20px;
     white-space: pre-line;
 }
+
+.plan-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.plan-option {
+    flex: 1;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.plan-option input[type="radio"] {
+    width: auto;
+    margin: 0 0 8px;
+}
+
+.plan-option:has(input:checked) {
+    background-color: #edf3f8;
+    border-color: #315373;
+    color: #315373;
+}
+
+.plan-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+}
+
+.plan-option:focus-within {
+    outline: 2px solid #315373;
+}
+
+.plan-option:hover {
+    background-color: #f4f6f8;
+}
+
+.login-container.system-layout {
+    width: 1200px;
+    max-width: calc(100% - 40px);
+    padding: 25px 30px;
+    margin: 20px auto;
+}
+
+.system-layout h1 {
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.system-layout hr {
+    margin: 20px 0;
+}
+
+.login-container.system-layout {
+    width: 1200px;
+    max-width: calc(100% - 40px);
+    padding: 25px 30px;
+    margin: 20px auto;
+}
+
+.system-layout h1 {
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.system-layout hr {
+    margin: 20px 0;
+}
+
+.system-content {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas: "form customers";
+    gap: 25px;
+    align-items: start;
+}
+
+.customer-form {
+    grid-area: form;
+    min-width: 0;
+}
+
+.customer-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+}
+
+.customer-form .customer-fields input {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+}
+
+.customer-form .plan-option {
+    padding: 10px 5px;
+}
+
+.customers-container {
+    grid-area: customers;
+    border-left: 1px solid #e5e5ea;
+    padding-left: 25px;
+    min-width: 0;
+}
+
+.customer-form h2,
+.customers-container h2 {
+    color: #1d1d1f;
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.customers-table-scroll {
+    max-height: 380px;
+    overflow: auto;
+    border-radius: 8px;
+}
+
+.customers-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.customers-container th {
+    background-color: #315373;
+    color: white;
+    padding: 10px 8px;
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+}
+
+.customers-container td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.customers-container tr:hover td {
+    background-color: #f4f6f8;
+}
+
+.system-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.system-actions .link-button {
+    width: auto;
+}
+
+@media (max-width: 900px) {
+
+    .system-content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "form"
+            "customers";
+    }
+
+    .customers-container {
+        border-left: none;
+        padding-left: 0;
+        padding-top: 25px;
+        border-top: 1px solid #e5e5ea;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .customer-fields {
+        grid-template-columns: 1fr;
+    }
+}
