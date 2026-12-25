@@ -15,6 +15,7 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 with open(os.path.join(BASE_DIR, "config.json"), "r") as file:
     config = json.load(file)
 
+
 #---------------passwordCheck-----------------------
 def CheckPasswordLength(password_n):
     MinPasswordLength = config["MinPasswordLength"]

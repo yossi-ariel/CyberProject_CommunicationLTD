@@ -17,6 +17,7 @@ def home():
 
     return redirect("/login")
 
+#------------------loginScreen----------------------------
 @app.route("/login" , methods = ["GET","POST"])
 def login():
     if request.method == "POST":
@@ -35,6 +36,7 @@ def login():
         
     return render_template("login.html")
 
+#------------------registerScreen----------------------------
 @app.route("/register" , methods = ["GET","POST"])
 def register():
 
@@ -57,6 +59,7 @@ def register():
                   
     return render_template("register.html")
 
+#------------------ChangePasswordScreen----------------------------
 @app.route("/ChangePassword" , methods = ["GET","POST"])
 def ChangePassword():
 
@@ -116,6 +119,7 @@ def ChangePassword():
     
     return render_template("changePassword.html")
 
+#------------------systemScreen----------------------------
 @app.route("/systemScreen" , methods = ["GET","POST"])
 def systemScreen():
 
@@ -149,6 +153,7 @@ def systemScreen():
        
     return render_template("systemScreen.html", customers = getCustomer()) 
 
+#------------------forgotPasswordScreen----------------------------
 @app.route("/forgotPassword" , methods = ["GET","POST"])
 def forgotPassword():
     if request.method == "POST":
@@ -166,6 +171,7 @@ def forgotPassword():
 
     return render_template("forgotPassword.html")
 
+#------------------codeVerificationScreen----------------------------
 @app.route("/codeVerification" , methods = ["GET","POST"])
 def codeVerification():
     if request.method == "POST":
@@ -182,16 +188,19 @@ def codeVerification():
 
     return render_template("codeVerification.html")
 
+#------------------logout----------------------------
 @app.route("/logout" , methods = ["POST"])
 def logout():
     session.clear()
     return redirect("/login")
-    
+
+#------------------cancelReset----------------------------
 @app.route("/cancelReset" , methods = ["POST"])
 def cancelReset():
     session.pop("reset_email", None)
     session.pop("reset_code", None)
     return redirect("/login")
+
 
 
 if __name__ == "__main__":

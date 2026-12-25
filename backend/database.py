@@ -12,6 +12,8 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 with open(os.path.join(BASE_DIR, "config.json"), "r") as file:
     config = json.load(file)
 
+
+#------------------userSystemData----------------------------
 def SaveUser(username , email , password):
 
 
@@ -196,7 +198,7 @@ def changePassword(username , password , email = None , resetCode = None):
 
     update_password = """
                     UPDATE users
-                    SET password_hash = %s , salt = %s , reset_code = NULL
+                    SET password_hash = %s , salt = %s , reset_code = NULL , failed_attempts = 0
                     WHERE id = %s
                     """
 
@@ -208,7 +210,9 @@ def changePassword(username , password , email = None , resetCode = None):
     cursor.close()
     connection.close()
     return "Password updated"
-                      
+
+
+#------------------customerSystemData----------------------------                  
 def addCustomer(firstname , lastname , customerId , customerPhone , customerPlan):
     connection = mysql.connector.connect(
             host = os.getenv("DB_HOST"),
@@ -273,7 +277,7 @@ def getCustomer():
     return result
 
 
-
+#-----------------MailSystemData----------------------------
 def checkEmail(email):
     connection = mysql.connector.connect(
         host = os.getenv("DB_HOST"),
