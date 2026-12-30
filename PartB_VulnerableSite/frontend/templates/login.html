@@ -1,0 +1,31 @@
+
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+    </head>
+
+    <div class="login-container">
+                <form method="POST">
+                    <h1>Communication LTD</h1>
+                        <p class="subtitle">Welcome back, Please sign in.</p>
+                              {% if error %}
+                            <div class="error-message">
+                        {{ error }}
+                </div>
+            {% endif %}
+                        <label>User Name:</label>
+                                <input type="text" name="username">
+
+                                <label>Password:</label>
+                                <input type="password" name="password">
+                        <button type="submit">Login</button>
+            </form>
+                    <a href="/forgotPassword" class="forgot-link">Forgot password?</a>
+
+                    <hr>
+
+                    <p class="register-text">
+                         Don't have an account?
+                        <a href="/register">Register</a>
+        </p>
+            
+</div>

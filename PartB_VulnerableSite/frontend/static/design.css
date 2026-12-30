@@ -1,0 +1,339 @@
+body {
+    background-color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.login-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 420px;
+    max-width: 90%;
+    box-sizing: border-box;
+}
+
+.login-container input {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
+}
+
+.login-container button {
+    background-color: #345578;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-family: inherit;
+}
+
+.login-container .secondary-button {
+    background-color: white;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+.login-container table {
+    width: 100%;
+}
+
+.login-container h1 {
+    text-align: center;
+    font-size: 30px;
+    color: #1d1d1f;
+    margin-bottom: 30px;
+}
+
+.login-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+    margin-top: 10px;
+}
+
+.login-container .subtitle {
+    text-align: center;
+    color: #86868b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.login-container button:hover {
+   background-color: #294561;
+}
+
+.login-container .secondary-button:hover {
+    background-color: #eff6ff;
+}
+
+.login-container input:focus {
+    border-color: #2563eb;
+    outline: 2px solid #bfdbfe;
+}
+.login-container a {
+    color: #345578;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-container .forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-container hr {
+    border: none;
+    border-top: 1px solid #e5e5ea;
+    margin: 25px 0;
+}
+
+.login-container .register-text {
+    text-align: center;
+    font-size: 14px;
+    color: #86868b;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+.login-container .error-message {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-container .link-button {
+    background: none;
+    color: #345578;
+    font-size: 14px;
+    padding: 0;
+}
+
+.login-container .link-button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+.login-container .logout-link {
+    color: #b91c1c;
+}
+
+.login-container .success-message {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+.plan-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.plan-option {
+    flex: 1;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.plan-option input[type="radio"] {
+    width: auto;
+    margin: 0 0 8px;
+}
+
+.plan-option:has(input:checked) {
+    background-color: #edf3f8;
+    border-color: #315373;
+    color: #315373;
+}
+
+.plan-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+}
+
+.plan-option:focus-within {
+    outline: 2px solid #315373;
+}
+
+.plan-option:hover {
+    background-color: #f4f6f8;
+}
+
+.login-container.system-layout {
+    width: 1200px;
+    max-width: calc(100% - 40px);
+    padding: 25px 30px;
+    margin: 20px auto;
+}
+
+.system-layout h1 {
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.system-layout hr {
+    margin: 20px 0;
+}
+
+.login-container.system-layout {
+    width: 1200px;
+    max-width: calc(100% - 40px);
+    padding: 25px 30px;
+    margin: 20px auto;
+}
+
+.system-layout h1 {
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.system-layout hr {
+    margin: 20px 0;
+}
+
+.system-content {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas: "form customers";
+    gap: 25px;
+    align-items: start;
+}
+
+.customer-form {
+    grid-area: form;
+    min-width: 0;
+}
+
+.customer-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+}
+
+.customer-form .customer-fields input {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+}
+
+.customer-form .plan-option {
+    padding: 10px 5px;
+}
+
+.customers-container {
+    grid-area: customers;
+    border-left: 1px solid #e5e5ea;
+    padding-left: 25px;
+    min-width: 0;
+}
+
+.customer-form h2,
+.customers-container h2 {
+    color: #1d1d1f;
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.customers-table-scroll {
+    max-height: 380px;
+    overflow: auto;
+    border-radius: 8px;
+}
+
+.customers-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.customers-container th {
+    background-color: #315373;
+    color: white;
+    padding: 10px 8px;
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+}
+
+.customers-container td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.customers-container tr:hover td {
+    background-color: #f4f6f8;
+}
+
+.system-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.system-actions .link-button {
+    width: auto;
+}
+
+@media (max-width: 900px) {
+
+    .system-content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "form"
+            "customers";
+    }
+
+    .customers-container {
+        border-left: none;
+        padding-left: 0;
+        padding-top: 25px;
+        border-top: 1px solid #e5e5ea;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .customer-fields {
+        grid-template-columns: 1fr;
+    }
+}
