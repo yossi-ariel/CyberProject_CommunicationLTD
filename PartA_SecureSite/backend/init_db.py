@@ -41,6 +41,7 @@ create_users = """
         password_hash VARCHAR(255) NOT NULL,
         salt VARCHAR(255) NOT NULL,
         failed_attempts INT DEFAULT 0,
+        locked_until DATETIME DEFAULT NULL,
         reset_code VARCHAR(64) DEFAULT NULL,
         PRIMARY KEY (id),
         UNIQUE KEY (username),

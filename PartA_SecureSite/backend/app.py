@@ -32,7 +32,7 @@ def login():
         if result_login == False:
             return render_template("login.html" , error = "Invalid username or password")
         if result_login == "blocked":
-            return render_template("login.html" , error = "Your account is blocked")
+            return render_template("login.html", error = "Your account is temporarily blocked. Please try again later.")
         
     return render_template("login.html")
 

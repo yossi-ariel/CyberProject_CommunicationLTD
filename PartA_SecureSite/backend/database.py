@@ -4,6 +4,7 @@ import mysql.connector
 import os
 from dotenv import load_dotenv
 from security import CreateSalt , CreatePasswordHash
+from datetime import datetime, timedelta, timezone
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -78,40 +79,55 @@ def isUserExsist(username , password):
 
     if result is not None:
         check_password = """
-                        SELECT password_hash,salt,failed_attempts
+                        SELECT password_hash,salt,failed_attempts,locked_until
                         FROM users
                         WHERE username = %s
+                        FOR UPDATE
                          """
         cursor.execute(check_password,(username,))
         result = cursor.fetchone()
 
         MaxLoginAttempts = config["MaxLoginAttempts"]
-        if result[2] >= MaxLoginAttempts:
+        LockoutDurationMinutes = config["LockoutDurationMinutes"]
+
+        current_time = datetime.now(timezone.utc).replace(tzinfo=None)
+        failed_attempts = result[2]
+        locked_until = result[3]
+
+        if locked_until is not None and locked_until > current_time:
             login_success = "blocked"
-        else:    
+        else:
+            if locked_until is not None or failed_attempts >= MaxLoginAttempts:
+                failed_attempts = 0
+                locked_until = None
             new_hash = CreatePasswordHash(password , result[1])
 
             if hmac.compare_digest(result[0], new_hash) == True:
                 login_success = True
                 update_failed = """
                                 UPDATE users
-                                SET failed_attempts = 0
+                                SET failed_attempts = 0 , locked_until = NULL
                                 WHERE username = %s
                                 """
                 cursor.execute(update_failed ,(username,))
-                connection.commit()
+                
                 
             else:
+                failed_attempts += 1
+                if failed_attempts >= MaxLoginAttempts:
+                    locked_until = current_time + timedelta(minutes=LockoutDurationMinutes)
+                    login_success = "blocked"
+
                 update_failed = """
                                 UPDATE users
-                                SET failed_attempts = failed_attempts + 1
+                                SET failed_attempts = %s, locked_until = %s
                                 WHERE username = %s
                                 """
-                cursor.execute(update_failed ,(username,))
-                connection.commit()
+                cursor.execute(update_failed, (failed_attempts , locked_until , username))
+              
               
 
-
+    connection.commit()
     cursor.close()
     connection.close()
 
@@ -198,7 +214,7 @@ def changePassword(username , password , email = None , resetCode = None):
 
     update_password = """
                     UPDATE users
-                    SET password_hash = %s , salt = %s , reset_code = NULL , failed_attempts = 0
+                    SET password_hash = %s , salt = %s , reset_code = NULL , failed_attempts = 0 , locked_until = NULL
                     WHERE id = %s
                     """
 

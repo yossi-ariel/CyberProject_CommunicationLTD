@@ -7,5 +7,6 @@
     "RequireForbiddenPasswords":true,
     "DictionaryForbiddenPasswords":["Password1234@","Hello12345!","Welcome5555$"],
     "MaxLoginAttempts": 3,
+    "LockoutDurationMinutes": 30,
     "PasswordHistory": 3
 }
